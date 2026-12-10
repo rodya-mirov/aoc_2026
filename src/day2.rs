@@ -25,7 +25,7 @@ fn char_to_place(c: char) -> Place {
         'g' => 3,
         'b' => 4,
         'v' => 5,
-        other => panic!("Unknown beacon color {other}")
+        other => panic!("Unknown beacon color {other}"),
     })
 }
 
@@ -81,7 +81,7 @@ fn day_2b_with_input(input: &str) -> u64 {
 
         let mut next_pos = current_pos;
         let mut changed = false;
-        for _ in 0 .. 6 {
+        for _ in 0..6 {
             next_pos = next_pos.prev();
             if counts_with_mult[next_pos.0 as usize] > 0 {
                 dist += travel_distance(current_pos, next_pos);
