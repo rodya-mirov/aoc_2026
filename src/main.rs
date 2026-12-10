@@ -1,6 +1,7 @@
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 fn main() {
     let Some(arg) = std::env::args().nth(1) else {
@@ -17,6 +18,8 @@ fn main() {
         "2b" => day2::day_2b(),
         "3a" => day3::day_3a(),
         "3b" => day3::day_3b(),
+        "4a" => day4::day_4a(),
+        "4b" => day4::day_4b(),
         other => {
             println!("Unknown problem number {other}");
             return;
