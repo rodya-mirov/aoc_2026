@@ -133,7 +133,7 @@ impl TryFrom<char> for Color {
 
 #[cfg(test)]
 mod tests {
-    use crate::day4::{day_4a_with_input, day_4a_with_input_line, day_4b_with_input};
+    use super::{day_4a_with_input, day_4a_with_input_line, day_4b_with_input};
 
     #[test]
     fn sample_4a_test() {
