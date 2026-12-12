@@ -42,7 +42,7 @@ fn day_4a_with_input_line(line: &str) -> usize {
 
     for pattern_length in 1.. {
         let mut broken = false;
-        for offset in 0 .. pattern_length {
+        for offset in 0..pattern_length {
             if !solvable(offset, pattern_length, &colors) {
                 broken = true;
                 break;

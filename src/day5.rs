@@ -37,7 +37,7 @@ fn iterate_with_bound(operations: &[Operation], max_iters: Option<u64>) -> u64 {
     let iter_range = match max_iters {
         // because of the cap, we will always finish before this
         None => 0..MAX_APPLY_VAL,
-        Some(num) => 0..num
+        Some(num) => 0..num,
     };
 
     for _iter in iter_range {
@@ -69,7 +69,10 @@ fn iterate_with_bound(operations: &[Operation], max_iters: Option<u64>) -> u64 {
 }
 
 fn parse_operations(input: &str) -> Vec<Operation> {
-    input.split_ascii_whitespace().map(parse_operation).collect()
+    input
+        .split_ascii_whitespace()
+        .map(parse_operation)
+        .collect()
 }
 
 fn parse_operation(token: &str) -> Operation {
@@ -105,7 +108,13 @@ fn parse_operation(token: &str) -> Operation {
         let (i, _) = tag("]")(i)?;
         let num_a: u8 = num_a.parse().unwrap();
         let num_b: u8 = num_b.parse().unwrap();
-        Ok((i, Operation::Replace { from: num_a, to: num_b}))
+        Ok((
+            i,
+            Operation::Replace {
+                from: num_a,
+                to: num_b,
+            },
+        ))
     }
 
     fn parse_octal_op(i: &str) -> IResult<&str, Operation> {
@@ -119,7 +128,15 @@ fn parse_operation(token: &str) -> Operation {
     }
 
     fn parse_operation(i: &str) -> IResult<&str, Operation> {
-        let (i, op) = alt((parse_digit_op, parse_mult_op, parse_div_op, parse_rep_op, parse_octal_op, parse_backspace_op)).parse(i)?;
+        let (i, op) = alt((
+            parse_digit_op,
+            parse_mult_op,
+            parse_div_op,
+            parse_rep_op,
+            parse_octal_op,
+            parse_backspace_op,
+        ))
+        .parse(i)?;
         let (_, _) = eof(i)?;
 
         Ok(("", op))
@@ -135,7 +152,7 @@ enum Operation {
     Divide(u8),
     Replace { from: u8, to: u8 },
     Octal,
-    Backspace
+    Backspace,
 }
 
 fn apply(num: u64, op: Operation) -> u64 {
@@ -147,11 +164,7 @@ fn apply(num: u64, op: Operation) -> u64 {
         Operation::Replace { from, to } => replace(num, from, to),
         Operation::Octal => to_octal(num),
     };
-    if out >= MAX_APPLY_VAL {
-        num
-    } else {
-        out
-    }
+    if out >= MAX_APPLY_VAL { num } else { out }
 }
 
 fn to_octal(mut num: u64) -> u64 {
@@ -171,7 +184,7 @@ fn to_octal(mut num: u64) -> u64 {
 
 fn replace(mut num: u64, from_digit: u8, to_digit: u8) -> u64 {
     if num == 0 {
-        return if from_digit == 0 { to_digit as u64 } else { 0 }
+        return if from_digit == 0 { to_digit as u64 } else { 0 };
     }
 
     let mut next_ten_pow = 1;
@@ -194,13 +207,20 @@ fn replace(mut num: u64, from_digit: u8, to_digit: u8) -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use crate::day5::{Operation, parse_operations};
+    use super::{Operation, parse_operations};
 
     #[test]
     fn parser_test() {
         let input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         let actual = parse_operations(input);
-        let expected = vec![Operation::Digit(9), Operation::Mult(9), Operation::Divide(2), Operation::Replace {from: 1, to: 9}, Operation::Octal, Operation::Backspace];
+        let expected = vec![
+            Operation::Digit(9),
+            Operation::Mult(9),
+            Operation::Divide(2),
+            Operation::Replace { from: 1, to: 9 },
+            Operation::Octal,
+            Operation::Backspace,
+        ];
 
         assert_eq!(expected, actual);
     }
@@ -241,16 +261,22 @@ mod tests {
         assert_eq!(super::apply(8, Operation::Mult(2)), 16);
 
         assert_eq!(super::apply(8, Operation::Mult(7)), 56);
-        assert_eq!(super::apply(14, Operation::Mult(7)), 14*7);
+        assert_eq!(super::apply(14, Operation::Mult(7)), 14 * 7);
     }
 
     #[test]
     fn sample_5a_test() {
-        assert_eq!(4268, super::day_5a_with_input("[9] [*9] [/2] [1->9] [oct] [bksp]"));
+        assert_eq!(
+            4268,
+            super::day_5a_with_input("[9] [*9] [/2] [1->9] [oct] [bksp]")
+        );
     }
 
     #[test]
     fn sample_5b_test() {
-        assert_eq!(35332647, super::day_5b_with_input("[9] [*9] [/2] [1->9] [oct] [bksp]"));
+        assert_eq!(
+            35332647,
+            super::day_5b_with_input("[9] [*9] [/2] [1->9] [oct] [bksp]")
+        );
     }
 }
