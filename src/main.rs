@@ -1,9 +1,12 @@
+#![allow(clippy::needless_range_loop)]
+
 mod day1;
 mod day2;
 mod day3;
 mod day4;
 mod day5;
 mod day6;
+mod day7;
 
 fn main() {
     let Some(arg) = std::env::args().nth(1) else {
@@ -26,6 +29,8 @@ fn main() {
         "5b" => day5::day_5b(),
         "6a" => day6::day_6a(),
         "6b" => day6::day_6b(),
+        "7a" => day7::day_7a(),
+        "7b" => day7::day_7b(),
         other => {
             println!("Unknown problem number {other}");
             return;
